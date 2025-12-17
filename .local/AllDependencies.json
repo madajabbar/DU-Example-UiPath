@@ -23295,15 +23295,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\madaj\\.nuget\\packages\\": {}
+    "C:\\Users\\Mada\\.nuget\\packages\\": {}
   },
   "project": {
     "restore": {
       "projectUniqueName": "DU_Demo",
       "projectName": "DU_Demo",
       "projectPath": "D:\\Code\\UiPath\\Learn\\DU_Demo\\.local",
-      "packagesPath": "C:\\Users\\madaj\\.nuget\\packages\\",
-      "outputPath": "D:\\Code\\UiPath\\Learn\\DU_Demo\\.local"
+      "packagesPath": "C:\\Users\\Mada\\.nuget\\packages\\",
+      "outputPath": "D:\\Code\\UiPath\\Learn\\DU_Demo\\.local",
+      "UsingMicrosoftNETSdk": false,
+      "restoreAuditProperties": {
+        "enableAudit": "False"
+      }
     },
     "frameworks": {
       "net8.0-windows7.0": {
@@ -23339,7 +23343,7 @@
             "version": "[24.10.0, 24.10.0]"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Users\\madaj\\AppData\\Local\\Programs\\UiPath\\Studio\\PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\UiPath\\Studio\\PortableRuntimeIdentifierGraph.json"
       }
     },
     "runtimes": {

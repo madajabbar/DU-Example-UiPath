@@ -145,7 +145,7 @@
       <AssemblyReference>UiPath.Workflow</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="704,4478.666666666667" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Document Understanding - KTP and Invoice Processing" sap:VirtualizedContainerService.HintSize="704,4478.666666666667" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="sd:DataTable" Name="dt_Result" />
       <Variable x:TypeArguments="scg:List(si:FileInfo)" Name="List_File" />
@@ -187,8 +187,8 @@
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ui:PathExists Exists="{x:Null}" DisplayName="Path Exists (Get File Reference)" sap:VirtualizedContainerService.HintSize="558,150.66666666666666" sap2010:WorkflowViewState.IdRef="PathExists_1" Path="[CurrentFile.ToString]" PathType="File" Resource="[FileRef]" />
-                  <p:ClassifyDocument ApiKey="{x:Null}" ClassifierResult="{x:Null}" DocumentObjectModel="{x:Null}" DocumentPath="{x:Null}" DocumentText="{x:Null}" DocumentTypes="{x:Null}" PersistenceId="{x:Null}" PredictionId="{x:Null}" Prompt="{x:Null}" ClassificationResults="[classficationResult]" ClassifierId="f2b7b21a-a869-ef11-bdfd-00224886b144" DisplayName="Classify Document" Endpoint="https://cloud.uipath.com/358ccc86-ab87-4090-be73-7bc563b2b2af/d28716ca-75ee-44b4-91b6-dfc3e2eccbe3/du_/api/framework/projects/912ab090-7a66-ef11-bdfd-000d3a4bdaa3/classifiers/f2b7b21a-a869-ef11-bdfd-00224886b144/classification/start?api-version=1.0" FileInput="[FileRef]" sap:VirtualizedContainerService.HintSize="558,289.3333333333333" sap2010:WorkflowViewState.IdRef="ClassifyDocument_4" MinimumConfidence="50" ProjectId="912ab090-7a66-ef11-bdfd-000d3a4bdaa3" TimeoutInSeconds="3600">
+                  <ui:PathExists Exists="{x:Null}" DisplayName="Dapatkan Referensi File untuk Processing" sap:VirtualizedContainerService.HintSize="558,150.66666666666666" sap2010:WorkflowViewState.IdRef="PathExists_1" Path="[CurrentFile.ToString]" PathType="File" Resource="[FileRef]" />
+                  <p:ClassifyDocument ApiKey="{x:Null}" ClassifierResult="{x:Null}" DocumentObjectModel="{x:Null}" DocumentPath="{x:Null}" DocumentText="{x:Null}" DocumentTypes="{x:Null}" PersistenceId="{x:Null}" PredictionId="{x:Null}" Prompt="{x:Null}" ClassificationResults="[classficationResult]" ClassifierId="f2b7b21a-a869-ef11-bdfd-00224886b144" DisplayName="Klasifikasi Tipe Dokumen (KTP/Invoice)" Endpoint="https://cloud.uipath.com/358ccc86-ab87-4090-be73-7bc563b2b2af/d28716ca-75ee-44b4-91b6-dfc3e2eccbe3/du_/api/framework/projects/912ab090-7a66-ef11-bdfd-000d3a4bdaa3/classifiers/f2b7b21a-a869-ef11-bdfd-00224886b144/classification/start?api-version=1.0" FileInput="[FileRef]" sap:VirtualizedContainerService.HintSize="558,289.3333333333333" sap2010:WorkflowViewState.IdRef="ClassifyDocument_4" MinimumConfidence="50" ProjectId="912ab090-7a66-ef11-bdfd-000d3a4bdaa3" TimeoutInSeconds="3600">
                     <p:ClassifyDocument.GptPromptWithVariables>
                       <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
                     </p:ClassifyDocument.GptPromptWithVariables>
@@ -198,7 +198,7 @@
                       <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
                     </p:ClassifyDocument.GptPromptWithVariables>
                   </p:ClassifyDocument>
-                  <p:ExtractDocumentDataWithDocumentData x:TypeArguments="uisasetb:TesttIdCardsV5" DocumentBounds="{x:Null}" DocumentObjectModel="{x:Null}" DocumentPath="{x:Null}" DocumentText="{x:Null}" ExtractorDocumentType="{x:Null}" ExtractorResult="{x:Null}" PersistenceId="{x:Null}" PredictionId="{x:Null}" Prompt="{x:Null}" ApplyAutoValidation="False" DisplayName="Extract Document Data" DocType="f0b7b21a-a869-ef11-bdfd-00224886b144" ExtractionResults="[InvoiceExtraction]" FileInput="[classficationResult]" sap:VirtualizedContainerService.HintSize="558,339.3333333333333" sap2010:WorkflowViewState.IdRef="ExtractDocumentDataWithDocumentData`1_1" ProjectId="912ab090-7a66-ef11-bdfd-000d3a4bdaa3" TimeoutInSeconds="3600">
+                  <p:ExtractDocumentDataWithDocumentData x:TypeArguments="uisasetb:TesttIdCardsV5" DocumentBounds="{x:Null}" DocumentObjectModel="{x:Null}" DocumentPath="{x:Null}" DocumentText="{x:Null}" ExtractorDocumentType="{x:Null}" ExtractorResult="{x:Null}" PersistenceId="{x:Null}" PredictionId="{x:Null}" Prompt="{x:Null}" ApplyAutoValidation="False" DisplayName="Ekstrak Data dari Dokumen KTP" DocType="f0b7b21a-a869-ef11-bdfd-00224886b144" ExtractionResults="[InvoiceExtraction]" FileInput="[classficationResult]" sap:VirtualizedContainerService.HintSize="558,339.3333333333333" sap2010:WorkflowViewState.IdRef="ExtractDocumentDataWithDocumentData`1_1" ProjectId="912ab090-7a66-ef11-bdfd-000d3a4bdaa3" TimeoutInSeconds="3600">
                     <p:ExtractDocumentDataWithDocumentData.AutoValidationConfidenceThreshold>
                       <InArgument x:TypeArguments="s:Nullable(x:Int32)">
                         <Literal x:TypeArguments="s:Nullable(x:Int32)" Value="0" />
@@ -208,14 +208,14 @@
                       <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
                     </p:ExtractDocumentDataWithDocumentData.GptPromptWithVariables>
                   </p:ExtractDocumentDataWithDocumentData>
-                  <Sequence DisplayName="Extracted Data to Excel (Header and Table)" sap:VirtualizedContainerService.HintSize="558,424.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                  <Sequence DisplayName="Proses Data yang Diekstrak ke Excel" sap:VirtualizedContainerService.HintSize="558,424.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_8">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                         <x:Boolean x:Key="IsPinned">False</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <Sequence DisplayName="Header" sap:VirtualizedContainerService.HintSize="496,228" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                    <Sequence DisplayName="Ambil Data Header" sap:VirtualizedContainerService.HintSize="496,228" sap2010:WorkflowViewState.IdRef="Sequence_5">
                       <Sequence.Variables>
                         <Variable x:TypeArguments="sd:DataTable" Name="dt_Header" />
                         <Variable x:TypeArguments="x:String" Name="str_Total" />
@@ -404,7 +404,7 @@
         <InArgument x:TypeArguments="scg:List(si:FileInfo)">[New List(Of FileInfo)]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:ForEachFileX DisplayName="For Each File in Folder" Folder="KTP\" sap:VirtualizedContainerService.HintSize="642,542.6666666666666" sap2010:WorkflowViewState.IdRef="ForEachFileX_2" IncludeSubDirectories="False" OrderBy="NameAscFirst" SkipFolderWithoutPermission="False">
+    <ui:ForEachFileX DisplayName="Ambil Semua File dari Folder KTP" Folder="KTP\" sap:VirtualizedContainerService.HintSize="642,542.6666666666666" sap2010:WorkflowViewState.IdRef="ForEachFileX_2" IncludeSubDirectories="False" OrderBy="NameAscFirst" SkipFolderWithoutPermission="False">
       <ui:ForEachFileX.Body>
         <ActivityAction x:TypeArguments="si:FileInfo, x:Int32">
           <ActivityAction.Argument1>
@@ -424,8 +424,8 @@
         </ActivityAction>
       </ui:ForEachFileX.Body>
     </ui:ForEachFileX>
-    <ucas:ListStorageFiles Filter="{x:Null}" TimeoutMS="{x:Null}" Directory="\" DisplayName="Retrieve sample files" FolderPath="madajabbar.hakim@drife.co.id's workspace" sap:VirtualizedContainerService.HintSize="642,167.33333333333334" sap2010:WorkflowViewState.IdRef="ListStorageFiles_1" Recursive="True" Result="[sampleFiles]" StorageBucketName="du_StorageTest" />
-    <ui:ForEach x:TypeArguments="si:FileInfo" CurrentIndex="{x:Null}" DisplayName="For Each CurrentFile" sap:VirtualizedContainerService.HintSize="642,3393.3333333333335" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[List_File]">
+    <ucas:ListStorageFiles Filter="{x:Null}" TimeoutMS="{x:Null}" Directory="\" DisplayName="Ambil Daftar File dari Cloud Storage" FolderPath="madajabbar.hakim@drife.co.id's workspace" sap:VirtualizedContainerService.HintSize="642,167.33333333333334" sap2010:WorkflowViewState.IdRef="ListStorageFiles_1" Recursive="True" Result="[sampleFiles]" StorageBucketName="du_StorageTest" />
+    <ui:ForEach x:TypeArguments="si:FileInfo" CurrentIndex="{x:Null}" DisplayName="Proses Setiap File Dokumen" sap:VirtualizedContainerService.HintSize="642,3393.3333333333335" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[List_File]">
       <ui:ForEach.Body>
         <ActivityAction x:TypeArguments="si:FileInfo">
           <ActivityAction.Argument>
@@ -443,8 +443,8 @@
                 <x:Boolean x:Key="IsPinned">False</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:PathExists Exists="{x:Null}" DisplayName="Path Exists (Get File Reference)" sap:VirtualizedContainerService.HintSize="546,149.33333333333334" sap2010:WorkflowViewState.IdRef="PathExists_3" Path="[CurrentFile.ToString]" PathType="File" Resource="[FileRef]" />
-            <ui:LogMessage DisplayName="Log file processing update" sap:VirtualizedContainerService.HintSize="546,175.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_4" Message="[string.Format(&quot;Processing file: {0}&quot;, CurrentFile.FullName)]" />
+            <ui:PathExists Exists="{x:Null}" DisplayName="Dapatkan Referensi File Dokumen" sap:VirtualizedContainerService.HintSize="546,149.33333333333334" sap2010:WorkflowViewState.IdRef="PathExists_3" Path="[CurrentFile.ToString]" PathType="File" Resource="[FileRef]" />
+            <ui:LogMessage DisplayName="Log: Mulai Memproses File" sap:VirtualizedContainerService.HintSize="546,175.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_4" Message="[string.Format(&quot;Processing file: {0}&quot;, CurrentFile.FullName)]" />
             <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="546,85.33333333333333" sap2010:WorkflowViewState.IdRef="CommentOut_7">
               <ui:CommentOut.Body>
                 <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,246" sap2010:WorkflowViewState.IdRef="Sequence_33">
@@ -463,13 +463,13 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </ui:CommentOut>
-            <p:ClassifyDocument ApiKey="{x:Null}" ClassifierResult="{x:Null}" DocumentObjectModel="{x:Null}" DocumentPath="{x:Null}" DocumentText="{x:Null}" DocumentTypes="{x:Null}" PersistenceId="{x:Null}" PredictionId="{x:Null}" Prompt="{x:Null}" ClassificationResults="[classifiedDocument]" ClassifierId="f2b7b21a-a869-ef11-bdfd-00224886b144" DisplayName="Classify Document" Endpoint="https://cloud.uipath.com/358ccc86-ab87-4090-be73-7bc563b2b2af/d28716ca-75ee-44b4-91b6-dfc3e2eccbe3/du_/api/framework/projects/912ab090-7a66-ef11-bdfd-000d3a4bdaa3/classifiers/f2b7b21a-a869-ef11-bdfd-00224886b144/classification/start?api-version=1.0" FileInput="[FileRef]" sap:VirtualizedContainerService.HintSize="546,285.3333333333333" sap2010:WorkflowViewState.IdRef="ClassifyDocument_7" MinimumConfidence="50" ProjectId="912ab090-7a66-ef11-bdfd-000d3a4bdaa3" TimeoutInSeconds="3600">
+            <p:ClassifyDocument ApiKey="{x:Null}" ClassifierResult="{x:Null}" DocumentObjectModel="{x:Null}" DocumentPath="{x:Null}" DocumentText="{x:Null}" DocumentTypes="{x:Null}" PersistenceId="{x:Null}" PredictionId="{x:Null}" Prompt="{x:Null}" ClassificationResults="[classifiedDocument]" ClassifierId="f2b7b21a-a869-ef11-bdfd-00224886b144" DisplayName="Klasifikasi Tipe Dokumen dengan AI" Endpoint="https://cloud.uipath.com/358ccc86-ab87-4090-be73-7bc563b2b2af/d28716ca-75ee-44b4-91b6-dfc3e2eccbe3/du_/api/framework/projects/912ab090-7a66-ef11-bdfd-000d3a4bdaa3/classifiers/f2b7b21a-a869-ef11-bdfd-00224886b144/classification/start?api-version=1.0" FileInput="[FileRef]" sap:VirtualizedContainerService.HintSize="546,285.3333333333333" sap2010:WorkflowViewState.IdRef="ClassifyDocument_7" MinimumConfidence="50" ProjectId="912ab090-7a66-ef11-bdfd-000d3a4bdaa3" TimeoutInSeconds="3600">
               <p:ClassifyDocument.GptPromptWithVariables>
                 <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
               </p:ClassifyDocument.GptPromptWithVariables>
             </p:ClassifyDocument>
-            <ui:LogMessage DisplayName="Log document type" sap:VirtualizedContainerService.HintSize="546,175.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_5" Message="[string.Format(&quot;Classified {0} as {1}&quot;, CurrentFile.FullName, classifiedDocument.DocumentType.DisplayName)]" />
-            <If Condition="[classifiedDocument.DocumentType.DisplayName = &quot;id_cards&quot;]" DisplayName="If Document Type = id_cards" sap:VirtualizedContainerService.HintSize="546,1291.3333333333333" sap2010:WorkflowViewState.IdRef="If_3">
+            <ui:LogMessage DisplayName="Log: Hasil Klasifikasi Dokumen" sap:VirtualizedContainerService.HintSize="546,175.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_5" Message="[string.Format(&quot;Classified {0} as {1}&quot;, CurrentFile.FullName, classifiedDocument.DocumentType.DisplayName)]" />
+            <If Condition="[classifiedDocument.DocumentType.DisplayName = &quot;id_cards&quot;]" DisplayName="Jika Dokumen adalah KTP" sap:VirtualizedContainerService.HintSize="546,1291.3333333333333" sap2010:WorkflowViewState.IdRef="If_3">
               <If.Then>
                 <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="512,1015.3333333333334" sap2010:WorkflowViewState.IdRef="Sequence_22">
                   <Sequence.Variables>
@@ -480,7 +480,7 @@
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <p:ExtractDocumentDataWithDocumentData x:TypeArguments="uisasetb:TesttIdCardsV5" DocumentBounds="{x:Null}" DocumentObjectModel="{x:Null}" DocumentPath="{x:Null}" DocumentText="{x:Null}" ExtractorDocumentType="{x:Null}" ExtractorResult="{x:Null}" PersistenceId="{x:Null}" PredictionId="{x:Null}" Prompt="{x:Null}" ApplyAutoValidation="False" DisplayName="Extract Document Data" DocType="f0b7b21a-a869-ef11-bdfd-00224886b144" ExtractionResults="[idCardsDocumentData]" FileInput="[classifiedDocument]" sap:VirtualizedContainerService.HintSize="450,334" sap2010:WorkflowViewState.IdRef="ExtractDocumentDataWithDocumentData`1_3" ProjectId="912ab090-7a66-ef11-bdfd-000d3a4bdaa3" TimeoutInSeconds="3600">
+                  <p:ExtractDocumentDataWithDocumentData x:TypeArguments="uisasetb:TesttIdCardsV5" DocumentBounds="{x:Null}" DocumentObjectModel="{x:Null}" DocumentPath="{x:Null}" DocumentText="{x:Null}" ExtractorDocumentType="{x:Null}" ExtractorResult="{x:Null}" PersistenceId="{x:Null}" PredictionId="{x:Null}" Prompt="{x:Null}" ApplyAutoValidation="False" DisplayName="Ekstrak Data KTP (NIK, Nama, Alamat, dll)" DocType="f0b7b21a-a869-ef11-bdfd-00224886b144" ExtractionResults="[idCardsDocumentData]" FileInput="[classifiedDocument]" sap:VirtualizedContainerService.HintSize="450,334" sap2010:WorkflowViewState.IdRef="ExtractDocumentDataWithDocumentData`1_3" ProjectId="912ab090-7a66-ef11-bdfd-000d3a4bdaa3" TimeoutInSeconds="3600">
                     <p:ExtractDocumentDataWithDocumentData.AutoValidationConfidenceThreshold>
                       <InArgument x:TypeArguments="s:Nullable(x:Int32)">
                         <Literal x:TypeArguments="s:Nullable(x:Int32)" Value="0" />
@@ -506,14 +506,14 @@
                       </ActivityAction>
                     </ui:ForEach.Body>
                   </ui:ForEach>
-                  <uisad2:ValidateDocumentDataWithDocumentData x:TypeArguments="uisasetb:TesttIdCardsV5" BucketId="{x:Null}" BucketName="{x:Null}" ContainsDocument="{x:Null}" ContainsTaxonomy="{x:Null}" OperationId="{x:Null}" OrchestratorFolderId="{x:Null}" OrganizationId="{x:Null}" OriginalFilePath="{x:Null}" RemoveDataAfterProcessing="{x:Null}" TenantId="{x:Null}" WaitItemDataObject="{x:Null}" ActionCatalogue="default_du_actions" ActionPriority="Medium" ActionTitle="Validate Extraction ID Cards Results" AutomaticExtractionResults="[idCardsDocumentData]" DisplayName="Create Validation Task and Wait" sap:VirtualizedContainerService.HintSize="450,176" sap2010:WorkflowViewState.IdRef="ValidateDocumentDataWithDocumentData`1_2" OrchestratorBucketName="du_storage_bucket" OrchestratorFolderName="madajabbar.hakim@drife.co.id's workspace" ValidatedExtractionResults="[idCardsDocumentData]">
+                  <uisad2:ValidateDocumentDataWithDocumentData x:TypeArguments="uisasetb:TesttIdCardsV5" BucketId="{x:Null}" BucketName="{x:Null}" ContainsDocument="{x:Null}" ContainsTaxonomy="{x:Null}" OperationId="{x:Null}" OrchestratorFolderId="{x:Null}" OrganizationId="{x:Null}" OriginalFilePath="{x:Null}" RemoveDataAfterProcessing="{x:Null}" TenantId="{x:Null}" WaitItemDataObject="{x:Null}" ActionCatalogue="default_du_actions" ActionPriority="Medium" ActionTitle="Validate Extraction ID Cards Results" AutomaticExtractionResults="[idCardsDocumentData]" DisplayName="Buat Task Validasi KTP di Action Center" sap:VirtualizedContainerService.HintSize="450,176" sap2010:WorkflowViewState.IdRef="ValidateDocumentDataWithDocumentData`1_2" OrchestratorBucketName="du_storage_bucket" OrchestratorFolderName="madajabbar.hakim@drife.co.id's workspace" ValidatedExtractionResults="[idCardsDocumentData]">
                     <uisad2:ValidateDocumentDataWithDocumentData.FieldsValidationConfidence>
                       <InArgument x:TypeArguments="s:Nullable(x:Int32)">
                         <Literal x:TypeArguments="s:Nullable(x:Int32)" Value="95" />
                       </InArgument>
                     </uisad2:ValidateDocumentDataWithDocumentData.FieldsValidationConfidence>
                   </uisad2:ValidateDocumentDataWithDocumentData>
-                  <ui:LogMessage DisplayName="Write extracted data (id_cards)" sap:VirtualizedContainerService.HintSize="450,166" sap2010:WorkflowViewState.IdRef="LogMessage_6" Message="[&quot;The following data has been extracted (excluding table data): {for each fields, except tables, display as key-value pairs: field name - field value}.&quot; &amp; vbCrLf &amp; idCardsDocumentData.ToString]" />
+                  <ui:LogMessage DisplayName="Log: Data KTP yang Berhasil Diekstrak" sap:VirtualizedContainerService.HintSize="450,166" sap2010:WorkflowViewState.IdRef="LogMessage_6" Message="[&quot;The following data has been extracted (excluding table data): {for each fields, except tables, display as key-value pairs: field name - field value}.&quot; &amp; vbCrLf &amp; idCardsDocumentData.ToString]" />
                 </Sequence>
               </If.Then>
               <If.Else>
@@ -526,7 +526,7 @@
                 </Sequence>
               </If.Else>
             </If>
-            <If Condition="[classifiedDocument.DocumentType.DisplayName = &quot;Invoice ITB&quot;]" DisplayName="If Document Type = Invoice ITB" sap:VirtualizedContainerService.HintSize="450,1005.3333333333334" sap2010:WorkflowViewState.IdRef="If_4">
+            <If Condition="[classifiedDocument.DocumentType.DisplayName = &quot;Invoice ITB&quot;]" DisplayName="Jika Dokumen adalah Invoice" sap:VirtualizedContainerService.HintSize="450,1005.3333333333334" sap2010:WorkflowViewState.IdRef="If_4">
               <If.Then>
                 <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,738" sap2010:WorkflowViewState.IdRef="Sequence_29">
                   <Sequence.Variables>
@@ -537,7 +537,7 @@
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <p:ExtractDocumentDataWithDocumentData x:TypeArguments="uisasetb2:TesttInvoiceITBV5" DocumentBounds="{x:Null}" DocumentObjectModel="{x:Null}" DocumentPath="{x:Null}" DocumentText="{x:Null}" ExtractorDocumentType="{x:Null}" ExtractorResult="{x:Null}" PersistenceId="{x:Null}" PredictionId="{x:Null}" Prompt="{x:Null}" ApplyAutoValidation="False" DisplayName="Extract Document Data" DocType="f1b7b21a-a869-ef11-bdfd-00224886b144" ExtractionResults="[invoiceDocumentData]" FileInput="[classifiedDocument]" sap:VirtualizedContainerService.HintSize="354,306" sap2010:WorkflowViewState.IdRef="ExtractDocumentDataWithDocumentData`1_4" ProjectId="912ab090-7a66-ef11-bdfd-000d3a4bdaa3" TimeoutInSeconds="3600">
+                  <p:ExtractDocumentDataWithDocumentData x:TypeArguments="uisasetb2:TesttInvoiceITBV5" DocumentBounds="{x:Null}" DocumentObjectModel="{x:Null}" DocumentPath="{x:Null}" DocumentText="{x:Null}" ExtractorDocumentType="{x:Null}" ExtractorResult="{x:Null}" PersistenceId="{x:Null}" PredictionId="{x:Null}" Prompt="{x:Null}" ApplyAutoValidation="False" DisplayName="Ekstrak Data Invoice (Nomor, Tanggal, Total, dll)" DocType="f1b7b21a-a869-ef11-bdfd-00224886b144" ExtractionResults="[invoiceDocumentData]" FileInput="[classifiedDocument]" sap:VirtualizedContainerService.HintSize="354,306" sap2010:WorkflowViewState.IdRef="ExtractDocumentDataWithDocumentData`1_4" ProjectId="912ab090-7a66-ef11-bdfd-000d3a4bdaa3" TimeoutInSeconds="3600">
                     <p:ExtractDocumentDataWithDocumentData.AutoValidationConfidenceThreshold>
                       <InArgument x:TypeArguments="s:Nullable(x:Int32)">
                         <Literal x:TypeArguments="s:Nullable(x:Int32)" Value="0" />
@@ -547,8 +547,8 @@
                       <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
                     </p:ExtractDocumentDataWithDocumentData.GptPromptWithVariables>
                   </p:ExtractDocumentDataWithDocumentData>
-                  <uisad2:ValidateDocumentDataWithDocumentData x:TypeArguments="uisasetb2:TesttInvoiceITBV5" BucketId="{x:Null}" BucketName="{x:Null}" ContainsDocument="{x:Null}" ContainsTaxonomy="{x:Null}" FieldsValidationConfidence="{x:Null}" OperationId="{x:Null}" OrchestratorFolderId="{x:Null}" OrganizationId="{x:Null}" OriginalFilePath="{x:Null}" RemoveDataAfterProcessing="{x:Null}" TenantId="{x:Null}" WaitItemDataObject="{x:Null}" ActionCatalogue="default_du_actions" ActionPriority="Medium" ActionTitle="Validate Extraction Invoice Results" AutomaticExtractionResults="[invoiceDocumentData]" DisplayName="Create Validation Task and Wait" sap:VirtualizedContainerService.HintSize="354,176.66666666666666" sap2010:WorkflowViewState.IdRef="ValidateDocumentDataWithDocumentData`1_4" OrchestratorBucketName="du_storage_bucket" OrchestratorFolderName="madajabbar.hakim@drife.co.id's workspace" ValidatedExtractionResults="[invoiceDocumentData]" />
-                  <ui:LogMessage DisplayName="Write extracted data (id_cards)" sap:VirtualizedContainerService.HintSize="354,167.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_8" Message="[&quot;The following data has been extracted (excluding table data): {for each fields, except tables, display as key-value pairs: field name - field value}.&quot; &amp; vbCrLf &amp; invoiceDocumentData.ToString]" />
+                  <uisad2:ValidateDocumentDataWithDocumentData x:TypeArguments="uisasetb2:TesttInvoiceITBV5" BucketId="{x:Null}" BucketName="{x:Null}" ContainsDocument="{x:Null}" ContainsTaxonomy="{x:Null}" FieldsValidationConfidence="{x:Null}" OperationId="{x:Null}" OrchestratorFolderId="{x:Null}" OrganizationId="{x:Null}" OriginalFilePath="{x:Null}" RemoveDataAfterProcessing="{x:Null}" TenantId="{x:Null}" WaitItemDataObject="{x:Null}" ActionCatalogue="default_du_actions" ActionPriority="Medium" ActionTitle="Validate Extraction Invoice Results" AutomaticExtractionResults="[invoiceDocumentData]" DisplayName="Buat Task Validasi Invoice di Action Center" sap:VirtualizedContainerService.HintSize="354,176.66666666666666" sap2010:WorkflowViewState.IdRef="ValidateDocumentDataWithDocumentData`1_4" OrchestratorBucketName="du_storage_bucket" OrchestratorFolderName="madajabbar.hakim@drife.co.id's workspace" ValidatedExtractionResults="[invoiceDocumentData]" />
+                  <ui:LogMessage DisplayName="Log: Data Invoice yang Berhasil Diekstrak" sap:VirtualizedContainerService.HintSize="354,167.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_8" Message="[&quot;The following data has been extracted (excluding table data): {for each fields, except tables, display as key-value pairs: field name - field value}.&quot; &amp; vbCrLf &amp; invoiceDocumentData.ToString]" />
                 </Sequence>
               </If.Then>
               <If.Else>

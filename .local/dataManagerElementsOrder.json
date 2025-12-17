@@ -11,25 +11,7 @@
     {
       "Path": "Main.xaml",
       "SortBy": 0,
-      "VariablesSectionElementsOrder": [
-        "downloadedFile&Sequence_28",
-        "sampleFiles&Sequence_1",
-        "invoiceDocumentData&Sequence_29",
-        "FileRef&Sequence_28",
-        "classifiedDocument&Sequence_28",
-        "List_File&Sequence_1",
-        "idCardsDocumentData&Sequence_22",
-        "classficationResult&Sequence_2",
-        "dt_Result&Sequence_1",
-        "dt_InvoiceData&Sequence_2",
-        "str_Total&Sequence_5",
-        "FileRef&Sequence_2",
-        "InvoiceExtraction&Sequence_2",
-        "dt_Invoice&Sequence_2",
-        "InvoiceHeader&Sequence_2",
-        "dt_Header&Sequence_5",
-        "idx&Sequence_7"
-      ],
+      "VariablesSectionElementsOrder": [],
       "ArgumentsSectionElementsOrder": [],
       "ConstantsSectionElementsOrder": [],
       "AddedNamespaces": null

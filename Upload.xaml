@@ -94,13 +94,13 @@
       <AssemblyReference>UiPath.CodedWorkflows</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Upload" sap:VirtualizedContainerService.HintSize="512,888" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Upload File ke Cloud Storage" sap:VirtualizedContainerService.HintSize="512,888" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:ForEachFileX DisplayName="For Each File in Folder" Folder="KTP" sap:VirtualizedContainerService.HintSize="450,800" sap2010:WorkflowViewState.IdRef="ForEachFileX_1" IncludeSubDirectories="False" OrderBy="NameAscFirst" SkipFolderWithoutPermission="False">
+    <ui:ForEachFileX DisplayName="Iterasi Semua File di Folder KTP" Folder="KTP" sap:VirtualizedContainerService.HintSize="450,800" sap2010:WorkflowViewState.IdRef="ForEachFileX_1" IncludeSubDirectories="False" OrderBy="NameAscFirst" SkipFolderWithoutPermission="False">
       <ui:ForEachFileX.Body>
         <ActivityAction x:TypeArguments="si:FileInfo, x:Int32">
           <ActivityAction.Argument1>
@@ -118,8 +118,8 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:PathExists Exists="{x:Null}" DisplayName="Path Exists" sap:VirtualizedContainerService.HintSize="354,150.66666666666666" sap2010:WorkflowViewState.IdRef="PathExists_1" Path="[CurrentFile.FullName]" PathType="File" Resource="[fileRef]" />
-            <ucas:UploadStorageFile FileResource="{x:Null}" TimeoutMS="{x:Null}" Destination="[CurrentFile.Name]" DisplayName="Upload Storage File" sap:VirtualizedContainerService.HintSize="354,268.6666666666667" sap2010:WorkflowViewState.IdRef="UploadStorageFile_1" Path="[CurrentFile.FullName]" StorageBucketName="du_StorageTest" />
+            <ui:PathExists Exists="{x:Null}" DisplayName="Dapatkan Referensi File Lokal" sap:VirtualizedContainerService.HintSize="354,150.66666666666666" sap2010:WorkflowViewState.IdRef="PathExists_1" Path="[CurrentFile.FullName]" PathType="File" Resource="[fileRef]" />
+            <ucas:UploadStorageFile FileResource="{x:Null}" TimeoutMS="{x:Null}" Destination="[CurrentFile.Name]" DisplayName="Upload File ke Storage Bucket" sap:VirtualizedContainerService.HintSize="354,268.6666666666667" sap2010:WorkflowViewState.IdRef="UploadStorageFile_1" Path="[CurrentFile.FullName]" StorageBucketName="du_StorageTest" />
           </Sequence>
         </ActivityAction>
       </ui:ForEachFileX.Body>
