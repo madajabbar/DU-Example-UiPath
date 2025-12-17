@@ -1,0 +1,49 @@
+{
+  "assemblyStates": {
+    "ExtendedExtractionRe.PJ1Am2BcJZB15yXp4ol8Sk1": {
+      "namespace": "UiPath.IntelligentOCR.StudioWeb.Activities.SWEntities.ExtendedExtractionResultsForDocumentData.TesttIdCardsV5.Bundle",
+      "providerName": "CustomEntities",
+      "key": {
+        "name": "UiPath.IntelligentOCR.StudioWeb.Activities.SWEntities.ExtendedExtractionResultsForDocumentData.TesttIdCardsV5",
+        "hash": "LTIxMDkwNDE1MDc",
+        "assemblyName": "ExtendedExtractionRe.PJ1Am2BcJZB15yXp4ol8Sk1"
+      }
+    },
+    "ExtendedExtractionRe.5avZSHwxWP1Fr9zx1yptaK2": {
+      "namespace": "UiPath.IntelligentOCR.StudioWeb.Activities.SWEntities.ExtendedExtractionResultsForDocumentData.InvoiceTestInvoiceITBV1.Bundle",
+      "providerName": "CustomEntities",
+      "key": {
+        "name": "UiPath.IntelligentOCR.StudioWeb.Activities.SWEntities.ExtendedExtractionResultsForDocumentData.InvoiceTestInvoiceITBV1",
+        "hash": "MjE0MzE5NDY3Nw",
+        "assemblyName": "ExtendedExtractionRe.5avZSHwxWP1Fr9zx1yptaK2"
+      }
+    },
+    "ExtendedExtractionRe.dZDUw3343OD1u5UPC2s8sC22": {
+      "namespace": "UiPath.IntelligentOCR.StudioWeb.Activities.SWEntities.ExtendedExtractionResultsForDocumentData.TestIDPInvoiceInvoicesV1.Bundle",
+      "providerName": "CustomEntities",
+      "key": {
+        "name": "UiPath.IntelligentOCR.StudioWeb.Activities.SWEntities.ExtendedExtractionResultsForDocumentData.TestIDPInvoiceInvoicesV1",
+        "hash": "LTEyMzQ1MDYwNTI",
+        "assemblyName": "ExtendedExtractionRe.dZDUw3343OD1u5UPC2s8sC22"
+      }
+    },
+    "ExtendedExtractionRe.mCNxl1BijGR1SxwiBZtmpm3": {
+      "namespace": "UiPath.IntelligentOCR.StudioWeb.Activities.SWEntities.ExtendedExtractionResultsForDocumentData.NewKTPIdCardsV4.Bundle",
+      "providerName": "CustomEntities",
+      "key": {
+        "name": "UiPath.IntelligentOCR.StudioWeb.Activities.SWEntities.ExtendedExtractionResultsForDocumentData.NewKTPIdCardsV4",
+        "hash": "LTIxMDkwNDE1MDc",
+        "assemblyName": "ExtendedExtractionRe.mCNxl1BijGR1SxwiBZtmpm3"
+      }
+    },
+    "ExtendedExtractionRe.2XiWL47qd8K1OmAlu3123zu": {
+      "namespace": "UiPath.IntelligentOCR.StudioWeb.Activities.SWEntities.ExtendedExtractionResultsForDocumentData.TesttInvoiceITBV5.Bundle",
+      "providerName": "CustomEntities",
+      "key": {
+        "name": "UiPath.IntelligentOCR.StudioWeb.Activities.SWEntities.ExtendedExtractionResultsForDocumentData.TesttInvoiceITBV5",
+        "hash": "MjE0MzE5NDY3Nw",
+        "assemblyName": "ExtendedExtractionRe.2XiWL47qd8K1OmAlu3123zu"
+      }
+    }
+  }
+}
